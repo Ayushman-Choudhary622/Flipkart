@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Flipkart – India's #1 Online Shopping Site</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:'Roboto',sans-serif;background:#f1f3f6;color:#212121;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  background:#2874f0;padding:0 12px;
+  display:flex;align-items:center;gap:10px;
+  height:56px;position:sticky;top:0;z-index:50;
+  box-shadow:0 2px 8px rgba(0,0,0,.25)
+}
+.brand{color:#fff;font-size:18px;font-weight:700;white-space:nowrap;line-height:1.1}
+.brand span{font-style:italic;font-size:10px;color:#ffe500;display:block;margin-top:-2px}
+.search-bar{
+  flex:1;display:flex;align-items:center;
+  background:#fff;border-radius:3px;overflow:hidden;
+  box-shadow:0 1px 3px rgba(0,0,0,.2)
+}
+.search-bar input{flex:1;border:none;outline:none;padding:8px 10px;font-size:13px}
+.search-bar button{background:#2874f0;border:none;padding:8px 12px;color:#fff;font-size:15px}
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.btn-login{background:#fff;color:#2874f0;border:none;border-radius:2px;padding:6px 14px;font-size:13px;font-weight:700}
+.cart-wrap{color:#fff;font-size:22px;position:relative}
+.cart-wrap .badge{position:absolute;top:-5px;right:-7px;background:#ff6161;color:#fff;font-size:9px;border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* ===== CATEGORY BAR ===== */
+.cat-bar{background:#fff;display:flex;overflow-x:auto;padding:4px 0;border-bottom:1px solid #f0f0f0;scrollbar-width:none}
+.cat-bar::-webkit-scrollbar{display:none}
+.cat-item{display:flex;flex-direction:column;align-items:center;min-width:72px;padding:6px 10px;font-size:11px;font-weight:500;color:#212121;border-bottom:2px solid transparent;white-space:nowrap}
+.cat-item:hover{color:#2874f0;border-bottom-color:#2874f0}
+.cat-item .ci{font-size:22px;margin-bottom:3px}
+
+/* ===== BANNER ===== */
+.banner-wrap{position:relative;overflow:hidden;background:#2874f0}
+.banner-slider{display:flex;transition:transform .5s ease}
+.banner-slide{
+  min-width:100%;height:180px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden
+}
+.s1{background:linear-gradient(130deg,#1565c0,#0288d1)}
+.s2{background:linear-gradient(130deg,#e53935,#f57c00)}
+.s3{background:linear-gradient(130deg,#4527a0,#7b1fa2)}
+.banner-content{text-align:center;z-index:1;color:#fff;padding:0 16px}
+.banner-content .btag{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.8;margin-bottom:4px}
+.banner-content .btitle{font-size:22px;font-weight:800;margin-bottom:6px;text-shadow:0 2px 8px rgba(0,0,0,.2)}
+.banner-content .bsub{font-size:12px;opacity:.9}
+.banner-content .bcta{display:inline-block;margin-top:10px;background:rgba(255,255,255,.95);color:#2874f0;padding:7px 20px;border-radius:2px;font-weight:700;font-size:12px}
+.bg-circle{position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.07);right:-60px;top:-60px}
+.bnav{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
+.bdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}
+.bdot.active{background:#fff}
+.barr{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.8);border:none;width:28px;height:28px;border-radius:50%;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2);z-index:2}
+.barr.l{left:8px}.barr.r{right:8px}
+
+/* ===== SECTION ===== */
+.sec-head{background:#fff;padding:14px 14px 0;font-size:17px;font-weight:700;border-bottom:1px solid #f4f4f4;display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.sec-head a{color:#2874f0;font-size:12px;font-weight:500}
+
+/* ===== PRODUCT GRID ===== */
+.prod-section{background:#fff;padding:0 10px 16px}
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#f1f3f6}
+@media(min-width:500px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:768px){.prod-grid{grid-template-columns:repeat(4,1fr)}}
+.pcard{background:#fff;padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative;transition:box-shadow .2s}
+.pcard:active{box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.pbadge{position:absolute;top:8px;left:8px;font-size:9px;font-weight:700;padding:2px 6px;border-radius:2px;color:#fff;background:#ff6161;letter-spacing:.5px}
+.pbadge.new{background:#00897b}
+.pimg{font-size:54px;margin-bottom:8px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.1))}
+.pname{font-size:12px;font-weight:500;color:#212121;text-align:center;margin-bottom:3px;line-height:1.4}
+.psub{font-size:10px;color:#878787;text-align:center;margin-bottom:6px}
+.prating{background:#388e3c;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:2px;margin-bottom:6px;display:inline-flex;align-items:center;gap:2px}
+.pprice{font-size:15px;font-weight:700;color:#212121;text-align:center}
+.pprice .orig{font-size:10px;color:#878787;text-decoration:line-through;font-weight:400}
+.pprice .disc{font-size:10px;color:#388e3c;font-weight:700}
+.btn-cart{margin-top:8px;width:100%;background:#ff9f43;border:none;color:#fff;font-size:11px;font-weight:700;padding:8px;border-radius:2px;letter-spacing:.3px;transition:background .2s}
+.btn-cart:active{background:#e8872a}
+
+/* ===== FOOTER ===== */
+footer{background:#172337;color:#fff;padding:24px 16px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;font-size:12px;margin-top:16px}
+@media(min-width:600px){footer{grid-template-columns:repeat(4,1fr)}}
+footer h4{font-size:10px;letter-spacing:1px;color:#878787;margin-bottom:8px;text-transform:uppercase}
+footer li{list-style:none;margin-bottom:6px;color:#c2c2c2}
+.foot-copy{background:#0e1d2e;text-align:center;padding:12px;font-size:11px;color:#878787}
+
+/* =========================================
+   ===== GLITCH =====
+   ========================================= */
+@keyframes gskew{0%{transform:skew(0)}15%{transform:skew(-2deg)}30%{transform:skew(1.5deg)}45%{transform:skew(0)}60%{transform:skew(-1deg) scaleX(1.01)}75%{transform:skew(.5deg)}100%{transform:skew(0)}}
+@keyframes gcolor{0%{filter:none}10%{filter:hue-rotate(90deg) saturate(3) brightness(1.1)}11%{filter:none}25%{filter:hue-rotate(200deg) saturate(4) brightness(.85) contrast(1.3)}26%{filter:none}45%{filter:hue-rotate(-70deg) saturate(2) brightness(1.2)}46%{filter:none}70%{filter:hue-rotate(280deg) saturate(3) brightness(1.1)}71%{filter:none}100%{filter:none}}
+@keyframes gclip{0%{clip-path:none}8%{clip-path:inset(15% 0 70% 0);transform:translateX(-5px)}9%{clip-path:none;transform:none}22%{clip-path:inset(55% 0 10% 0);transform:translateX(4px)}23%{clip-path:none;transform:none}40%{clip-path:inset(25% 0 55% 0)}41%{clip-path:none}65%{clip-path:inset(75% 0 5% 0);transform:translateX(-3px)}66%{clip-path:none;transform:none}100%{clip-path:none}}
+@keyframes glitch-scan{0%,100%{opacity:0}50%{opacity:1}}
+body.glitching{animation:gskew .35s infinite linear,gcolor .5s infinite linear}
+body.glitching::before{content:'';position:fixed;inset:0;z-index:9000;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,rgba(0,255,255,.04) 3px,rgba(0,255,255,.04) 4px);animation:gclip .4s infinite steps(1)}
+body.glitching::after{content:'';position:fixed;inset:0;z-index:9001;pointer-events:none;background:linear-gradient(transparent 40%,rgba(255,0,80,.05) 50%,transparent 60%);animation:glitch-scan .15s infinite}
+
+/* =========================================
+   ===== OVERLAY SYSTEM =====
+   ========================================= */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(6px);
+  align-items:flex-end;justify-content:center;
+  padding:0
+}
+@media(min-width:500px){.overlay{align-items:center;padding:20px}}
+.overlay.show{display:flex}
+
+/* Bottom sheet card */
+.sheet{
+  background:#fff;width:100%;max-width:460px;
+  border-radius:24px 24px 0 0;padding:28px 22px 36px;
+  position:relative;
+  animation:sheetup .38s cubic-bezier(.34,1.4,.64,1)
+}
+@media(min-width:500px){.sheet{border-radius:20px;animation:popin .38s cubic-bezier(.34,1.4,.64,1)}}
+@keyframes sheetup{from{transform:translateY(100%);opacity:.5}to{transform:translateY(0);opacity:1}}
+@keyframes popin{from{transform:scale(.5) translateY(40px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+
+.sheet-handle{width:40px;height:4px;background:#e0e0e0;border-radius:4px;margin:0 auto 20px}
+.sheet-icon{font-size:52px;text-align:center;margin-bottom:10px;line-height:1}
+.sheet-title{font-size:20px;font-weight:800;text-align:center;margin-bottom:8px;line-height:1.25;font-family:'Nunito',sans-serif}
+.sheet-sub{font-size:13px;color:#555;text-align:center;line-height:1.6;margin-bottom:18px}
+.ref-box{background:#f5f9ff;border:1.5px solid #d0e4ff;border-radius:10px;padding:12px 14px;margin-bottom:18px;font-size:12px;color:#333}
+.ref-box .row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #e8f0ff}
+.ref-box .row:last-child{border-bottom:none}
+.ref-box .label{color:#888;font-size:11px}
+.ref-box .val{font-weight:700;color:#212121}
+.ref-box .val.green{color:#2e7d32}
+.ref-box .val.blue{color:#1565c0}
+
+/* Buttons */
+.btn-ok{
+  width:100%;padding:15px;border:none;border-radius:12px;
+  font-size:16px;font-weight:800;color:#fff;letter-spacing:.3px;
+  background:linear-gradient(90deg,#2874f0,#1565c0);
+  box-shadow:0 4px 16px rgba(40,116,240,.4);
+  transition:transform .1s,box-shadow .1s;
+  font-family:'Nunito',sans-serif
+}
+.btn-ok:active{transform:scale(.97);box-shadow:0 2px 8px rgba(40,116,240,.3)}
+.btn-ok.green{background:linear-gradient(90deg,#2e7d32,#388e3c);box-shadow:0 4px 16px rgba(46,125,50,.4)}
+.btn-ok.red{background:linear-gradient(90deg,#c62828,#e53935);box-shadow:0 4px 16px rgba(198,40,40,.4)}
+.btn-ok.orange{background:linear-gradient(90deg,#e65100,#f57c00);box-shadow:0 4px 16px rgba(230,81,0,.4)}
+
+/* =========================================
+   ===== SCREEN 1: PRANK MODAL (iPhone claim) =====
+   ========================================= */
+.prank-sheet{background:linear-gradient(160deg,#0d0d2b,#1a0533,#0d1a3d);border-top:3px solid #e94560}
+.prank-sheet .sheet-title{color:#fff}
+.prank-sheet .sheet-sub{color:#aaa}
+.alert-badge{display:inline-block;background:#e94560;color:#fff;font-size:10px;font-weight:700;letter-spacing:2px;padding:4px 12px;border-radius:20px;margin-bottom:12px;text-transform:uppercase}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.pulse{animation:pulse .8s infinite}
+.countdown-bar{background:rgba(255,255,255,.1);border-radius:20px;height:6px;margin:12px 0;overflow:hidden}
+.countdown-fill{height:100%;background:linear-gradient(90deg,#e94560,#ff9f43);border-radius:20px;transition:width .9s linear}
+.cdown-txt{font-size:11px;color:#e94560;font-weight:700;letter-spacing:1px;text-align:center;margin-bottom:16px}
+
+/* Fleeing button container */
+.flee-wrap{position:relative;height:70px;margin-bottom:4px}
+.btn-claim{
+  position:absolute;
+  background:linear-gradient(90deg,#e94560,#c62828);
+  color:#fff;border:none;padding:13px 28px;
+  border-radius:50px;font-size:15px;font-weight:800;
+  box-shadow:0 4px 20px rgba(233,69,96,.6);
+  white-space:nowrap;z-index:2;
+  font-family:'Nunito',sans-serif;letter-spacing:.5px;
+  transition:left .12s ease,top .12s ease
+}
+.fine-print{font-size:9px;color:#444;text-align:center;margin-top:8px}
+
+/* =========================================
+   ===== SCREEN 2: REFUND INITIATED =====
+   ========================================= */
+@keyframes checkpop{0%{transform:scale(0) rotate(-180deg);opacity:0}60%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.check-circle{width:80px;height:80px;background:linear-gradient(135deg,#2e7d32,#66bb6a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 14px;animation:checkpop .6s cubic-bezier(.34,1.56,.64,1) forwards;box-shadow:0 6px 20px rgba(46,125,50,.4)}
+.status-chip{display:inline-flex;align-items:center;gap:6px;background:#e8f5e9;color:#2e7d32;border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;margin-bottom:14px}
+@keyframes blink-dot{0%,100%{opacity:1}50%{opacity:.3}}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#2e7d32;animation:blink-dot .8s infinite}
+.amount-big{font-size:32px;font-weight:900;color:#2e7d32;text-align:center;margin:8px 0 4px;font-family:'Nunito',sans-serif}
+.amount-label{font-size:12px;color:#888;text-align:center;margin-bottom:16px}
+
+/* =========================================
+   ===== SCREEN 3: BANK VERIFY =====
+   ========================================= */
+@keyframes spin{to{transform:rotate(360deg)}}
+.verify-spinner{width:60px;height:60px;border:5px solid #e3f2fd;border-top-color:#1565c0;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+.verify-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.vrow{display:flex;align-items:center;gap:10px;background:#f5f9ff;border-radius:10px;padding:10px 12px}
+.vrow .vicon{font-size:20px}
+.vrow .vinfo{flex:1}
+.vrow .vtitle{font-size:12px;font-weight:700;color:#212121}
+.vrow .vsub{font-size:10px;color:#888}
+.vrow .vstatus{font-size:18px}
+@keyframes tickin{from{transform:scale(0)}to{transform:scale(1)}}
+.tick{display:inline-block;animation:tickin .3s cubic-bezier(.34,1.6,.64,1) forwards}
+
+/* =========================================
+   ===== SCREEN 4: OTP =====
+   ========================================= */
+.otp-wrap{display:flex;gap:8px;justify-content:center;margin:16px 0}
+.otp-box{
+  width:42px;height:52px;border:2px solid #d0d0d0;border-radius:10px;
+  text-align:center;font-size:22px;font-weight:800;color:#212121;
+  background:#fff;outline:none;transition:border-color .2s
+}
+.otp-box.filled{border-color:#2874f0;background:#f0f6ff;color:#1565c0}
+@media(min-width:400px){.otp-box{width:46px;height:56px}}
+.otp-info{background:#fff8e1;border:1px solid #ffe082;border-radius:10px;padding:10px 12px;font-size:11px;color:#e65100;margin-bottom:14px;text-align:center}
+.otp-phone{font-size:13px;color:#555;text-align:center;margin-bottom:6px}
+.otp-phone strong{color:#212121}
+@keyframes typing-cursor{0%,100%{opacity:1}50%{opacity:0}}
+
+/* =========================================
+   ===== SCREEN 5: DISPATCHED =====
+   ========================================= */
+@keyframes rocket{0%,100%{transform:translateY(0) rotate(-45deg)}50%{transform:translateY(-12px) rotate(-45deg)}}
+.rocket-wrap{font-size:60px;text-align:center;margin-bottom:10px;display:inline-block;animation:rocket 1.2s ease-in-out infinite}
+.dispatch-badge{background:linear-gradient(90deg,#e65100,#ff8f00);color:#fff;border-radius:20px;padding:5px 16px;font-size:11px;font-weight:700;letter-spacing:1px;display:inline-block;margin-bottom:12px}
+.order-card{background:linear-gradient(135deg,#f0f7ff,#e8f5e9);border:1.5px solid #c8e6c9;border-radius:14px;padding:14px;margin-bottom:16px}
+.order-row{display:flex;justify-content:space-between;padding:4px 0;font-size:12px}
+.order-row .ok{color:#2e7d32;font-weight:700}
+.progress-steps{display:flex;align-items:center;margin:12px 0}
+.step{flex:1;text-align:center;font-size:9px;color:#aaa;position:relative}
+.step.done{color:#2874f0;font-weight:700}
+.step::after{content:'';position:absolute;top:8px;left:50%;right:-50%;height:2px;background:#e0e0e0;z-index:0}
+.step:last-child::after{display:none}
+.step.done::after{background:#2874f0}
+.step-dot{width:18px;height:18px;border-radius:50%;background:#e0e0e0;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:9px;position:relative;z-index:1}
+.step.done .step-dot{background:#2874f0;color:#fff}
+.step.current .step-dot{background:#ff9f43;color:#fff;animation:pulse .8s infinite}
+
+/* =========================================
+   ===== SCREEN 6: LIVE TRACKING =====
+   ========================================= */
+.map-mock{
+  background:linear-gradient(160deg,#e8f5e9,#e3f2fd);
+  border-radius:14px;height:140px;margin-bottom:14px;
+  position:relative;overflow:hidden;border:1.5px solid #c8e6c9
+}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(40,116,240,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(40,116,240,.07) 1px,transparent 1px);background-size:24px 24px}
+.map-road-h{position:absolute;background:rgba(255,255,255,.7);height:8px;top:50%;transform:translateY(-50%);left:0;right:0;border-radius:4px}
+.map-road-v{position:absolute;background:rgba(255,255,255,.7);width:8px;left:35%;top:0;bottom:0;border-radius:4px}
+.map-road-v2{position:absolute;background:rgba(255,255,255,.7);width:8px;left:70%;top:0;bottom:0;border-radius:4px}
+@keyframes move-bike{0%{left:10%}50%{left:42%}100%{left:42%}}
+.map-bike{position:absolute;top:50%;transform:translateY(-50%);font-size:20px;animation:move-bike 3s ease-in-out forwards;z-index:2}
+@keyframes ping{0%{transform:scale(1);opacity:1}100%{transform:scale(3);opacity:0}}
+.map-dest{position:absolute;right:15%;top:35%;font-size:18px;z-index:2}
+.map-ping{position:absolute;right:15%;top:35%;width:20px;height:20px;border-radius:50%;background:rgba(233,69,96,.4);animation:ping 1.2s infinite}
+.delivery-card{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px;border:1.5px solid #f0f0f0;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.delivery-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#2874f0,#0288d1);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center}
+.delivery-name{font-size:14px;font-weight:700}
+.delivery-sub{font-size:11px;color:#888}
+.eta-row{display:flex;gap:10px;margin-bottom:14px}
+.eta-box{flex:1;background:#f5f5f5;border-radius:10px;padding:10px;text-align:center}
+.eta-box .enum{font-size:20px;font-weight:800;color:#2874f0;font-family:'Nunito',sans-serif}
+.eta-box .elabel{font-size:10px;color:#888}
+
+/* =========================================
+   ===== BLACK SCREEN + REVEAL =====
+   ========================================= */
+#black-screen{display:none;position:fixed;inset:0;z-index:99999;background:#000;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+#black-screen.show{display:flex}
+@keyframes bounce-it{0%,100%{transform:scale(1) translateY(0)}30%{transform:scale(1.06) translateY(-16px)}60%{transform:scale(.97) translateY(4px)}80%{transform:scale(1.03) translateY(-8px)}}
+@keyframes rainbow-glow{0%{color:#ff0000;text-shadow:0 0 30px #ff0000,0 0 70px #ff0000}16%{color:#ff9900;text-shadow:0 0 30px #ff9900,0 0 70px #ff9900}33%{color:#ffe500;text-shadow:0 0 30px #ffe500,0 0 70px #ffe500}50%{color:#00ff88;text-shadow:0 0 30px #00ff88,0 0 70px #00ff88}66%{color:#00cfff;text-shadow:0 0 30px #00cfff,0 0 70px #00cfff}83%{color:#cc00ff;text-shadow:0 0 30px #cc00ff,0 0 70px #cc00ff}100%{color:#ff0000;text-shadow:0 0 30px #ff0000,0 0 70px #ff0000}}
+@keyframes fadein-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fool-main{font-family:'Nunito',sans-serif;font-size:clamp(26px,7vw,60px);font-weight:900;line-height:1.3;padding:20px;animation:bounce-it 1.4s ease-in-out infinite,rainbow-glow 1.6s linear infinite;display:none;letter-spacing:1px}
+.fool-main.show{display:block}
+.fool-sub{color:#fff;font-size:clamp(13px,3.5vw,20px);font-weight:600;margin-top:14px;opacity:.8;animation:fadein-up .5s .3s both;display:none;font-family:'Nunito',sans-serif}
+.fool-sub.show{display:block}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:100001;display:none}
+canvas#confetti.show{display:block}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="brand">Flipkart<span>Explore <b>Plus</b></span></div>
+  <div class="search-bar">
+    <input type="text" placeholder="Search products, brands…"/>
+    <button>🔍</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn-login">Login</button>
+    <div class="cart-wrap">🛒<span class="badge">3</span></div>
+  </div>
+</nav>
+
+<!-- ===== CATEGORY BAR ===== -->
+<div class="cat-bar">
+  <div class="cat-item"><span class="ci">🥬</span>Grocery</div>
+  <div class="cat-item"><span class="ci">📱</span>Mobiles</div>
+  <div class="cat-item"><span class="ci">👗</span>Fashion</div>
+  <div class="cat-item"><span class="ci">💻</span>Electronics</div>
+  <div class="cat-item"><span class="ci">🏠</span>Home</div>
+  <div class="cat-item"><span class="ci">🏋️</span>Sports</div>
+  <div class="cat-item"><span class="ci">🧸</span>Toys</div>
+  <div class="cat-item"><span class="ci">✈️</span>Travel</div>
+</div>
+
+<!-- ===== BANNER ===== -->
+<div class="banner-wrap">
+  <div class="banner-slider" id="bSlider">
+    <div class="banner-slide s1">
+      <div class="bg-circle"></div>
+      <div class="banner-content">
+        <div class="btag">Biggest Sale of the Year</div>
+        <div class="btitle">Big Billion Days 🎉</div>
+        <div class="bsub">Up to 80% off • Electronics, Fashion & More</div>
+        <a class="bcta">Shop Now →</a>
+      </div>
+    </div>
+    <div class="banner-slide s2">
+      <div class="bg-circle"></div>
+      <div class="banner-content">
+        <div class="btag">Just Launched</div>
+        <div class="btitle">iPhone 15 Series 📱</div>
+        <div class="bsub">Starting ₹79,999 • Exchange offers available</div>
+        <a class="bcta" style="color:#e53935">Explore →</a>
+      </div>
+    </div>
+    <div class="banner-slide s3">
+      <div class="bg-circle"></div>
+      <div class="banner-content">
+        <div class="btag">Gaming Week</div>
+        <div class="btitle">PS5 & Xbox Deals 🎮</div>
+        <div class="bsub">No-cost EMI + Extra ₹5,000 off on ICICI Cards</div>
+        <a class="bcta" style="color:#4527a0">Grab Deal →</a>
+      </div>
+    </div>
+  </div>
+  <button class="barr l" id="bPrev">‹</button>
+  <button class="barr r" id="bNext">›</button>
+  <div class="bnav" id="bNav"></div>
+</div>
+
+<!-- ===== PHONES ===== -->
+<div class="sec-head"><span>📱 Best Selling Smartphones</span><a>View All</a></div>
+<div class="prod-section">
+  <div class="prod-grid">
+    <div class="pcard"><div class="pbadge">HOT</div><div class="pimg">📱</div><div class="pname">Samsung Galaxy S24 Ultra</div><div class="psub">12GB • 256GB • Titanium</div><div class="prating">⭐ 4.7 | 18K</div><div class="pprice">₹1,09,999 <span class="orig">₹1,34,999</span><br/><span class="disc">19% off</span></div><button class="btn-cart">🛒 Add to Cart</button></div>
+    <div class="pcard"><div class="pbadge new">NEW</div><div class="pimg">📱</div><div class="pname">Apple iPhone 15 Pro Max</div><div class="psub">8GB • 512GB • Titanium</div><div class="prating">⭐ 4.8 | 24K</div><div class="pprice">₹1,59,900 <span class="orig">₹1,79,900</span><br/><span class="disc">11% off</span></div><button class="btn-cart">🛒 Add to Cart</button></div>
+    <div class="pcard"><div class="pimg">📱</div><div class="pname">OnePlus 12 5G</div><div class="psub">16GB • 256GB • Black</div><div class="prating">⭐ 4.5 | 9.8K</div><div class="pprice">₹64,999 <span class="orig">₹74,999</span><br/><span class="disc">13% off</span></div><button class="btn-cart">🛒 Add to Cart</button></div>
+    <div class="pcard"><div class="pbadge">SALE</div><div class="pimg">📱</div><div class="pname">Xiaomi 14 Ultra</div><div class="psub">16GB • 512GB • Leica</div><div class="prating">⭐ 4.6 | 5.2K</div><div class="pprice">₹89,999 <span class="orig">₹1,04,999</span><br/><span class="disc">14% off</span></div><button class="btn-cart">🛒 Add to Cart</button></div>
+  </div>
+</div>
+
+<!-- ===== GADGETS ===== -->
+<div class="sec-head"><span>⚡ Top Tech Gadgets</span><a>View All</a></div>
+<div class="prod-section">
+  <div class="prod-grid">
+    <div class="pcard"><div class="pimg">💻</div><div class="pname">MacBook Air M3</div><div class="psub">8GB • 256GB • 15" Retina</div><div class="prating">⭐ 4.9 | 11K</div><div class="pprice">₹1,29,900 <span class="orig">₹1,44,900</span><br/><span class="disc">10% off</span></div><button class="btn-cart">🛒 Add to Cart</button></div>
+    <div class="pcard"><div class="pbadge new">NEW</div><div class="pimg">🎧</div><div class="pname">Sony WH-1000XM5</div><div class="psub">ANC • 30hr Battery</div><div class="prating">⭐ 4.8 | 32K</div><div class="pprice">₹24,990 <span class="orig">₹34,990</span><br/><span class="disc">29% off</span></div><button class="btn-cart">🛒 Add to Cart</button></div>
+    <div class="pcard"><div class="pbadge">HOT</div><div class="pimg">⌚</div><div class="pname">Apple Watch Series 9</div><div class="psub">GPS+LTE • 45mm • S9</div><div class="prating">⭐ 4.7 | 8.4K</div><div class="pprice">₹44,900 <span class="orig">₹52,900</span><br/><span class="disc">15% off</span></div><button class="btn-cart">🛒 Add to Cart</button></div>
+    <div class="pcard"><div class="pimg">🎮</div><div class="pname">PlayStation 5 Slim</div><div class="psub">1TB • 4K • Disc Ed.</div><div class="prating">⭐ 4.8 | 15K</div><div class="pprice">₹44,990 <span class="orig">₹54,990</span><br/><span class="disc">18% off</span></div><button class="btn-cart">🛒 Add to Cart</button></div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div><h4>About</h4><ul><li>About Us</li><li>Careers</li><li>Press</li></ul></div>
+  <div><h4>Help</h4><ul><li>Payments</li><li>Shipping</li><li>Returns & FAQ</li></ul></div>
+  <div><h4>Policy</h4><ul><li>Return Policy</li><li>Terms of Use</li><li>Privacy</li></ul></div>
+  <div><h4>Social</h4><ul><li>📘 Facebook</li><li>🐦 Twitter</li><li>📸 Instagram</li></ul></div>
+</footer>
+<div class="foot-copy">© 2007–2024 Flipkart.com · UI Demo Only</div>
+
+<!-- ======================================================
+     PRANK SCREEN 0: FREE iPHONE MODAL
+     ====================================================== -->
+<div class="overlay" id="o0">
+  <div class="sheet prank-sheet">
+    <div class="sheet-handle"></div>
+    <div style="text-align:center"><span class="alert-badge">⚠ System Alert</span></div>
+    <div class="sheet-icon pulse">🚨</div>
+    <div class="sheet-title" style="color:#fff">You've Been Selected!</div>
+    <div class="sheet-sub">Congratulations! You are the <strong style="color:#ffe500">10,00,000th visitor</strong> today.<br/>Claim your <strong style="color:#ff6161">FREE iPhone 15 Pro Max</strong> right now!</div>
+    <div class="countdown-bar"><div class="countdown-fill" id="cFill" style="width:100%"></div></div>
+    <div class="cdown-txt">⏱ Offer expires in: <span id="cNum">10</span> seconds</div>
+    <div class="flee-wrap" id="fleeWrap">
+      <button class="btn-claim" id="claimBtn" onclick="goToScreen(1)">🎁 CLAIM FREE iPHONE!</button>
+    </div>
+    <p class="fine-print">*This offer is available for 10 seconds only. By claiming you agree to terms you haven't read.</p>
+  </div>
+</div>
+
+<!-- ======================================================
+     PRANK SCREEN 1: REFUND INITIATED
+     ====================================================== -->
+<div class="overlay" id="o1">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="check-circle">✅</div>
+    <div style="text-align:center;margin-bottom:6px"><span class="status-chip"><span class="live-dot"></span> Refund Initiated</span></div>
+    <div class="amount-big">₹1,59,900</div>
+    <div class="amount-label">Refund amount for iPhone 15 Pro Max (512GB)</div>
+    <div class="ref-box">
+      <div class="row"><span class="label">Order ID</span><span class="val blue">FK-OD-2024-789456</span></div>
+      <div class="row"><span class="label">Bank Account</span><span class="val">HDFC Bank ••••4521</span></div>
+      <div class="row"><span class="label">Refund Mode</span><span class="val">Original Payment Source</span></div>
+      <div class="row"><span class="label">Status</span><span class="val green">✅ Processing</span></div>
+      <div class="row"><span class="label">Estimated Time</span><span class="val">3–5 Business Days</span></div>
+    </div>
+    <button class="btn-ok green" onclick="goToScreen(2)">OK, Continue →</button>
+  </div>
+</div>
+
+<!-- ======================================================
+     PRANK SCREEN 2: BANK VERIFICATION
+     ====================================================== -->
+<div class="overlay" id="o2">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div id="verifySpinnerWrap">
+      <div class="verify-spinner" id="vSpinner"></div>
+      <div class="sheet-title" style="font-size:17px;margin-bottom:6px">Verifying Your Details…</div>
+      <div class="sheet-sub" style="font-size:12px">Please wait while we securely verify your bank account and Aadhaar linkage</div>
+    </div>
+    <div class="verify-rows" id="verifyRows" style="display:none">
+      <div class="vrow"><span class="vicon">🏦</span><div class="vinfo"><div class="vtitle">HDFC Bank ••••4521</div><div class="vsub">Savings Account · Mumbai Branch</div></div><span class="vstatus tick">✅</span></div>
+      <div class="vrow"><span class="vicon">🪪</span><div class="vinfo"><div class="vtitle">Aadhaar ••••••••7823</div><div class="vsub">Linked & Verified with UIDAI</div></div><span class="vstatus tick">✅</span></div>
+      <div class="vrow"><span class="vicon">📲</span><div class="vinfo"><div class="vtitle">UPI · user@hdfcbank</div><div class="vsub">Active · Last used 2 hrs ago</div></div><span class="vstatus tick">✅</span></div>
+    </div>
+    <div id="verifySubMsg" style="display:none;font-size:12px;color:#888;text-align:center;margin-bottom:16px">All details verified! An OTP will be sent to confirm your refund.</div>
+    <button class="btn-ok" id="verifyBtn" style="display:none" onclick="goToScreen(3)">OK, Send OTP →</button>
+  </div>
+</div>
+
+<!-- ======================================================
+     PRANK SCREEN 3: OTP
+     ====================================================== -->
+<div class="overlay" id="o3">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-icon">📲</div>
+    <div class="sheet-title">Enter OTP</div>
+    <div class="otp-phone">OTP sent to <strong>+91 98765 ••••5</strong></div>
+    <div class="otp-info">⚠️ Never share your OTP with anyone. Flipkart never asks for OTP over call.</div>
+    <div class="otp-wrap" id="otpWrap">
+      <input class="otp-box" id="ob0" maxlength="1" readonly/>
+      <input class="otp-box" id="ob1" maxlength="1" readonly/>
+      <input class="otp-box" id="ob2" maxlength="1" readonly/>
+      <input class="otp-box" id="ob3" maxlength="1" readonly/>
+      <input class="otp-box" id="ob4" maxlength="1" readonly/>
+      <input class="otp-box" id="ob5" maxlength="1" readonly/>
+    </div>
+    <div style="font-size:11px;color:#888;text-align:center;margin-bottom:16px">Valid for <strong style="color:#e53935" id="otpTimer">120</strong> seconds · <a style="color:#2874f0;font-weight:600">Resend OTP</a></div>
+    <button class="btn-ok" id="otpBtn" style="opacity:.4;pointer-events:none" onclick="goToScreen(4)">✅ Verify & Claim</button>
+  </div>
+</div>
+
+<!-- ======================================================
+     PRANK SCREEN 4: DISPATCHED!
+     ====================================================== -->
+<div class="overlay" id="o4">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div style="text-align:center"><div class="rocket-wrap">🚀</div></div>
+    <div style="text-align:center;margin-bottom:10px"><span class="dispatch-badge">📦 OUT FOR DELIVERY</span></div>
+    <div class="sheet-title" style="color:#2e7d32;font-size:19px">Your iPhone Is On The Way! 🎉</div>
+    <div class="sheet-sub" style="margin-bottom:12px">Your <strong>iPhone 15 Pro Max (Natural Titanium, 512GB)</strong> has been dispatched from our Mumbai warehouse.</div>
+    <div class="order-card">
+      <div class="order-row"><span>Tracking ID</span><span class="ok">FK-TRK-2024-MUM-7745</span></div>
+      <div class="order-row"><span>Dispatched From</span><span>Mumbai FC, Maharashtra</span></div>
+      <div class="order-row"><span>Delivery Date</span><span class="ok">Today, between 2PM–4PM</span></div>
+      <div class="order-row"><span>Delivery Partner</span><span>Ekart Logistics</span></div>
+    </div>
+    <div class="progress-steps">
+      <div class="step done"><div class="step-dot">✓</div>Ordered</div>
+      <div class="step done"><div class="step-dot">✓</div>Packed</div>
+      <div class="step done"><div class="step-dot">✓</div>Shipped</div>
+      <div class="step current"><div class="step-dot">🏍</div>Delivery</div>
+      <div class="step"><div class="step-dot">🏠</div>Delivered</div>
+    </div>
+    <button class="btn-ok orange" onclick="goToScreen(5)">📍 Track Live Location →</button>
+  </div>
+</div>
+
+<!-- ======================================================
+     PRANK SCREEN 5: LIVE TRACKING
+     ====================================================== -->
+<div class="overlay" id="o5">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" style="font-size:17px;margin-bottom:12px">📍 Live Order Tracking</div>
+    <div class="map-mock">
+      <div class="map-grid"></div>
+      <div class="map-road-h"></div>
+      <div class="map-road-v"></div>
+      <div class="map-road-v2"></div>
+      <div class="map-bike" id="mapBike">🏍️</div>
+      <div class="map-ping"></div>
+      <div class="map-dest">🏠</div>
+    </div>
+    <div class="delivery-card">
+      <div class="delivery-avatar">👨</div>
+      <div>
+        <div class="delivery-name">Raju Kumar &nbsp;⭐ 4.8</div>
+        <div class="delivery-sub">Ekart Logistics · MH-12 XX 4521</div>
+        <div class="delivery-sub" style="color:#2e7d32;font-weight:600;margin-top:2px">🟢 Currently 2.3 km away</div>
+      </div>
+      <div style="margin-left:auto;font-size:22px">📞</div>
+    </div>
+    <div class="eta-row">
+      <div class="eta-box"><div class="enum" id="etaMin">12</div><div class="elabel">Minutes Away</div></div>
+      <div class="eta-box"><div class="enum">2.3</div><div class="elabel">KM Distance</div></div>
+      <div class="eta-box"><div class="enum" id="etaPkg">1</div><div class="elabel">Package(s)</div></div>
+    </div>
+    <button class="btn-ok red" onclick="triggerFoolsDay()">✅ I'm Ready, Deliver Now!</button>
+  </div>
+</div>
+
+<!-- ======================================================
+     FINAL: HAPPY APRIL FOOLS
+     ====================================================== -->
+<div id="black-screen">
+  <div class="fool-main" id="foolText">🎉 Happy April<br/>Fool's Day<br/>by Ayush! 🎊</div>
+  <div class="fool-sub" id="foolSub">You got absolutely pranked 😂<br/>Share this with your friends!</div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+// ======= BANNER SLIDER =======
+const bSlider = document.getElementById('bSlider');
+const bNav    = document.getElementById('bNav');
+let bCur = 0;
+[0,1,2].forEach(i => {
+  const d = document.createElement('div');
+  d.className = 'bdot' + (i===0?' active':'');
+  d.onclick = () => bGo(i);
+  bNav.appendChild(d);
+});
+function bGo(n){
+  bCur = (n+3)%3;
+  bSlider.style.transform = `translateX(-${bCur*100}%)`;
+  document.querySelectorAll('.bdot').forEach((d,i)=>d.classList.toggle('active',i===bCur));
+}
+document.getElementById('bPrev').onclick = ()=>bGo(bCur-1);
+document.getElementById('bNext').onclick = ()=>bGo(bCur+1);
+setInterval(()=>bGo(bCur+1), 3500);
+
+// ======= PRANK STATE =======
+let prankStarted = false;
+
+// Phase 1: Glitch at 4s
+setTimeout(()=>{
+  document.body.classList.add('glitching');
+}, 4000);
+
+// Phase 2: Prank modal at 5.5s
+setTimeout(()=>{
+  showOverlay('o0');
+  startCountdown();
+  setupFleeBtn();
+}, 5500);
+
+function showOverlay(id){
+  document.querySelectorAll('.overlay').forEach(o=>o.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+  document.body.classList.remove('glitching');
+  prankStarted = true;
+}
+function hideAll(){
+  document.querySelectorAll('.overlay').forEach(o=>o.classList.remove('show'));
+}
+
+// ======= SCREEN ROUTER =======
+function goToScreen(n){
+  hideAll();
+  if(n===1) showRefund();
+  else if(n===2) showVerify();
+  else if(n===3) showOTP();
+  else if(n===4) showDispatch();
+  else if(n===5) showTracking();
+}
+
+// ======= COUNTDOWN (Screen 0) =======
+function startCountdown(){
+  let t = 10;
+  const el  = document.getElementById('cNum');
+  const bar = document.getElementById('cFill');
+  const iv = setInterval(()=>{
+    t--;
+    el.textContent = t;
+    bar.style.width = (t*10)+'%';
+    if(t<=0) clearInterval(iv);
+  }, 900);
+}
+
+// ======= FLEEING BUTTON =======
+function setupFleeBtn(){
+  const btn  = document.getElementById('claimBtn');
+  const wrap = document.getElementById('fleeWrap');
+  btn.style.left = '50%';
+  btn.style.top  = '50%';
+  btn.style.transform = 'translate(-50%,-50%)';
+  btn.style.transition = 'none';
+
+  function flee(cx,cy){
+    const r  = wrap.getBoundingClientRect();
+    const mx = cx - r.left, my = cy - r.top;
+    const bx = parseFloat(btn.style.left) || r.width/2;
+    const by = parseFloat(btn.style.top)  || r.height/2;
+    const dx = bx-mx, dy = by-my;
+    const dist = Math.sqrt(dx*dx+dy*dy);
+    if(dist<130){
+      const angle = Math.atan2(dy,dx);
+      const spd = (130-dist)*1.8;
+      let nx = bx + Math.cos(angle)*spd;
+      let ny = by + Math.sin(angle)*spd;
+      const bw = btn.offsetWidth, bh = btn.offsetHeight;
+      nx = Math.max(bw/2, Math.min(r.width-bw/2, nx));
+      ny = Math.max(bh/2, Math.min(wrap.offsetHeight-bh/2, ny));
+      btn.style.transform = 'none';
+      btn.style.left = nx+'px';
+      btn.style.top  = ny+'px';
+    }
+  }
+  wrap.addEventListener('mousemove', e=>flee(e.clientX,e.clientY));
+  wrap.addEventListener('touchmove', e=>{
+    e.preventDefault();
+    flee(e.touches[0].clientX,e.touches[0].clientY);
+  },{passive:false});
+}
+
+// ======= SCREEN 1: REFUND =======
+function showRefund(){
+  document.getElementById('o1').classList.add('show');
+}
+
+// ======= SCREEN 2: VERIFY (with loading) =======
+function showVerify(){
+  document.getElementById('o2').classList.add('show');
+  const spinner = document.getElementById('verifySpinnerWrap');
+  const rows    = document.getElementById('verifyRows');
+  const submsg  = document.getElementById('verifySubMsg');
+  const btn     = document.getElementById('verifyBtn');
+  spinner.style.display = 'block';
+  rows.style.display    = 'none';
+  btn.style.display     = 'none';
+  setTimeout(()=>{
+    spinner.style.display = 'none';
+    rows.style.display    = 'flex';
+    submsg.style.display  = 'block';
+    btn.style.display     = 'block';
+  }, 2800);
+}
+
+// ======= SCREEN 3: OTP (auto-fill) =======
+function showOTP(){
+  document.getElementById('o3').classList.add('show');
+  const otp = ['4','2','0','0','6','9'];
+  let i = 0;
+  const iv = setInterval(()=>{
+    const box = document.getElementById('ob'+i);
+    box.value = otp[i];
+    box.classList.add('filled');
+    i++;
+    if(i===6){
+      clearInterval(iv);
+      const btn = document.getElementById('otpBtn');
+      btn.style.opacity = '1';
+      btn.style.pointerEvents = 'auto';
+    }
+  }, 380);
+  // OTP countdown timer
+  let t = 120;
+  const tEl = document.getElementById('otpTimer');
+  const tIv = setInterval(()=>{ t--; tEl.textContent=t; if(t<=0) clearInterval(tIv); },1000);
+}
+
+// ======= SCREEN 4: DISPATCH =======
+function showDispatch(){
+  document.getElementById('o4').classList.add('show');
+}
+
+// ======= SCREEN 5: TRACKING =======
+function showTracking(){
+  document.getElementById('o5').classList.add('show');
+  // Countdown ETA
+  let eta = 12;
+  const etaEl = document.getElementById('etaMin');
+  const etaIv = setInterval(()=>{
+    eta--;
+    etaEl.textContent = eta;
+    if(eta<=0) clearInterval(etaIv);
+  }, 1200);
+}
+
+// ======= FINAL: APRIL FOOLS =======
+function triggerFoolsDay(){
+  hideAll();
+  const bs = document.getElementById('black-screen');
+  bs.style.display = 'flex';
+  bs.style.opacity = '0';
+  bs.style.transition = 'opacity .4s';
+  requestAnimationFrame(()=>{ bs.style.opacity='1'; });
+
+  setTimeout(()=>{
+    document.getElementById('foolText').classList.add('show');
+    setTimeout(()=>{
+      document.getElementById('foolSub').classList.add('show');
+      startConfetti();
+    }, 400);
+  }, 900);
+}
+
+// ======= CONFETTI =======
+function startConfetti(){
+  const canvas = document.getElementById('confetti');
+  canvas.classList.add('show');
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+  const cols = ['#ff0000','#ff9900','#ffe500','#00ff88','#00cfff','#bf00ff','#ff69b4','#fff','#ffcf00'];
+  const pieces = Array.from({length:200},()=>({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height - canvas.height,
+    w: Math.random()*14+5,
+    h: Math.random()*7+3,
+    color: cols[Math.floor(Math.random()*cols.length)],
+    speed: Math.random()*4+2,
+    angle: Math.random()*Math.PI*2,
+    spin: (Math.random()-.5)*.25,
+    drift: (Math.random()-.5)*2,
+    shape: Math.random()>.5?'rect':'circle'
+  }));
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle);
+      ctx.fillStyle = p.color;
+      if(p.shape==='circle'){ ctx.beginPath(); ctx.arc(0,0,p.w/2,0,Math.PI*2); ctx.fill(); }
+      else { ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); }
+      ctx.restore();
+      p.y+=p.speed; p.x+=p.drift; p.angle+=p.spin;
+      if(p.y>canvas.height){ p.y=-20; p.x=Math.random()*canvas.width; }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+  window.addEventListener('resize',()=>{ canvas.width=window.innerWidth; canvas.height=window.innerHeight; });
+}
+</script>
+</body>
+</html>
